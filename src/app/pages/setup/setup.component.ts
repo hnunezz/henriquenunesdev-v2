@@ -25,20 +25,12 @@ export class SetupComponent {
           descriptionKey: 'SETUP.WORKSTATION.ITEM_1.DESCRIPTION',
         },
         {
-          title: `Montior AOC 24" 144Hz 1MS FreeSync`,
+          title: `Monitor Samsung Viewfinity S5 34"`,
           descriptionKey: 'SETUP.WORKSTATION.ITEM_2.DESCRIPTION',
         },
         {
           title: 'Airpods Max',
           descriptionKey: 'SETUP.WORKSTATION.ITEM_3.DESCRIPTION',
-        },
-        {
-          title: 'Apple Magic keyboard',
-          descriptionKey: 'SETUP.WORKSTATION.ITEM_4.DESCRIPTION',
-        },
-        {
-          title: 'Magic Trackpad',
-          descriptionKey: 'SETUP.WORKSTATION.ITEM_5.DESCRIPTION',
         },
       ],
     },
@@ -51,6 +43,10 @@ export class SetupComponent {
           descriptionKey: 'SETUP.DEV_TOOLS.ITEM_1.DESCRIPTION',
         },
         {
+          title: 'Claude Code',
+          descriptionKey: 'SETUP.DEV_TOOLS.ITEM_6.DESCRIPTION',
+        },
+        {
           title: 'Postman',
           descriptionKey: 'SETUP.DEV_TOOLS.ITEM_2.DESCRIPTION',
         },
@@ -59,8 +55,12 @@ export class SetupComponent {
           descriptionKey: 'SETUP.DEV_TOOLS.ITEM_3.DESCRIPTION',
         },
         {
-          title: 'AI Agents',
+          title: 'Docker',
           descriptionKey: 'SETUP.DEV_TOOLS.ITEM_4.DESCRIPTION',
+        },
+        {
+          title: 'Canvid',
+          descriptionKey: 'SETUP.DEV_TOOLS.ITEM_7.DESCRIPTION',
         },
       ],
     },
@@ -83,6 +83,14 @@ export class SetupComponent {
         {
           title: 'Spotify',
           descriptionKey: 'SETUP.PRODUCTIVITY.ITEM_4.DESCRIPTION',
+        },
+        {
+          title: 'Maestri',
+          descriptionKey: 'SETUP.PRODUCTIVITY.ITEM_5.DESCRIPTION',
+        },
+        {
+          title: 'Ollama',
+          descriptionKey: 'SETUP.PRODUCTIVITY.ITEM_6.DESCRIPTION',
         },
       ],
     },

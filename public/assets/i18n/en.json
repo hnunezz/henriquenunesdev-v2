@@ -28,7 +28,7 @@
     "TITLE_SECT2": "more things about me",
     "DROPAREA": "Bring the technologies in here!",
     "LINE_1": {
-      "DESCRIPTION": "I'm Henrique Nunes, 23 years old, and I've been programming since 2018. I turned my hobby into a profession in 2021, when I started my career in technology. Since then, I've worked primarily in",
+      "DESCRIPTION": "I'm Henrique Nunes, 24 years old, and I've been programming since 2018. I turned my hobby into a profession in 2021, when I started my career in technology. Since then, I've worked primarily in",
       "FRONT-END": "Front-End Development",
       "SPECIALIZING": "specializing in the ",
       "ANGULAR": "Angular Framework",
@@ -54,7 +54,7 @@
         "DESCRIPTION": "The best laptop I've ever owned — practical for everyday use and flawless in performance, plus the smooth integration with the Apple ecosystem."
       },
       "ITEM_2": {
-        "DESCRIPTION": "A monitor geared for gaming that doesn't compromise daily work. It's even fun to tweak the settings... I just don't use them much."
+        "DESCRIPTION": "A huge ultrawide monitor!"
       },
       "ITEM_3": {
         "DESCRIPTION": "Headphones designed for use within the ecosystem, very practical for everyday use, with excellent sound quality and noise cancellation."
@@ -80,7 +80,13 @@
         "DESCRIPTION": "My tool for prototyping and taking ideas off the ground."
       },
       "ITEM_4": {
-        "DESCRIPTION": "A set of AI agents that help me with several day-to-day tasks."
+        "DESCRIPTION": "Container organizer for development."
+      },
+      "ITEM_6": {
+        "DESCRIPTION": "AI tool for development."
+      },
+      "ITEM_7": {
+        "DESCRIPTION": "Application for screen recording and webcam for video creation."
       }
     },
     "PRODUCTIVITY": {
@@ -95,6 +101,12 @@
       },
       "ITEM_4": {
         "DESCRIPTION": "I can't code without music — it helps me focus a lot."
+      },
+      "ITEM_5": {
+        "DESCRIPTION": "AI agents orchestrator."
+      },
+      "ITEM_6": {
+        "DESCRIPTION": "Automation and use of MCP for daily productivity"
       }
     }
   },
