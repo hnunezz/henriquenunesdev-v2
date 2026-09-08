@@ -1,0 +1,22 @@
+<div #host class="tc-host">
+  <canvas #canvas class="tc-canvas" [class.tc-canvas--ready]="ready()"></canvas>
+
+  @if (hover(); as h) {
+    <span
+      class="tc-label"
+      [style.left.px]="h.x"
+      [style.top.px]="h.y"
+      [style.color]="h.hex"
+    >
+      {{ h.label }}
+    </span>
+  }
+
+  @if (!ready()) {
+    <ul class="tc-fallback">
+      @for (label of labels; track label) {
+        <li>{{ label }}</li>
+      }
+    </ul>
+  }
+</div>
