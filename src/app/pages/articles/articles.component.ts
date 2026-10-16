@@ -22,7 +22,7 @@ export class ArticlesComponent implements OnInit {
 
   articlesSignal = signal<IArticles[]>([]);
   loading = signal(true);
-  skeletonCount = Array(2).fill(0);
+  skeletonCount = Array(3).fill(0);
 
   ngOnInit() {
     this.getArticles();

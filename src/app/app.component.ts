@@ -36,7 +36,7 @@ export const PagesAnchor: NavItem[] = [
   template: `
     <app-menu [navigation]="pagesAnchor"/>
     <div class="flex justify-center mx-5 h-full max-md:mx-2">
-      <main class="flex flex-col justify-between border-x border-solid border-gray-secondary min-h-[100vh] w-[75rem]">
+      <main class="flex flex-col justify-between border-x border-solid border-gray-secondary min-h-[100vh] w-[75rem] min-w-0">
         <div class="flex flex-col justify-start">
           <app-header [navigation]="pagesAnchor" />
           <router-outlet />

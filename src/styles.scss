@@ -19,6 +19,21 @@ html {
   scroll-behavior: smooth;
 }
 
+// Rede de segurança contra scroll lateral no mobile; `clip` não quebra position: sticky
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+img,
+video,
+iframe,
+svg,
+canvas {
+  max-width: 100%;
+}
+
 body {
   --bg-app: #0a0a0a;
   --bg-surface: #111111;
@@ -101,6 +116,34 @@ body {
 
 .article {
   line-height: 30px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+
+  > * {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  a {
+    word-break: break-word;
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
+    margin: 0 auto;
+  }
+
+  pre {
+    overflow-x: auto;
+    padding: 16px;
+    border-radius: 8px;
+    border: 1px solid var(--gray-secondary);
+    font-size: 0.875rem;
+    line-height: 1.6;
+    white-space: pre;
+    overflow-wrap: normal;
+  }
 
   blockquote {
     @apply text-ft-primary;

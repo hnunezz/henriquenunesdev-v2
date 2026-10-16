@@ -24,7 +24,7 @@
 
   <div #contentRef class="flex justify-center items-center pb-12">
     <div
-      class="article flex flex-col gap-6 text-base w-[min(720px,100%)] font-normal text-gray-primary leading-relaxed"
+      class="article flex flex-col gap-6 text-base w-[min(720px,100%)] min-w-0 font-normal text-gray-primary leading-relaxed"
       [innerHTML]="article.content | safeHtml"
     ></div>
   </div>
