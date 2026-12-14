@@ -10,13 +10,13 @@
   },
   "private": true,
   "dependencies": {
-    "@angular/common": "^19.2.0",
-    "@angular/compiler": "^19.2.0",
-    "@angular/core": "^19.2.0",
+    "@angular/common": "^19.2.23",
+    "@angular/compiler": "^19.2.22",
+    "@angular/core": "^19.2.23",
     "@angular/forms": "^19.2.0",
     "@angular/platform-browser": "^19.2.0",
     "@angular/platform-browser-dynamic": "^19.2.0",
-    "@angular/platform-server": "^19.2.14",
+    "@angular/platform-server": "^19.2.25",
     "@angular/router": "^19.2.0",
     "@angular/ssr": "^19.2.27",
     "@ngx-translate/core": "^17.0.0",
@@ -41,8 +41,8 @@
     "karma-coverage": "~2.2.0",
     "karma-jasmine": "~5.1.0",
     "karma-jasmine-html-reporter": "~2.1.0",
-    "postcss": "^8.5.6",
-    "sharp": "^0.35.0",
+    "postcss": "^8.5.23",
+    "sharp": "^0.35.5",
     "tailwindcss": "^3.4.17",
     "typescript": "~5.7.2"
   }
