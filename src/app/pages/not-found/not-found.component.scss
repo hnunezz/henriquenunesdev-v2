@@ -1,0 +1,38 @@
+.not-found {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  padding-top: 24px;
+  padding-bottom: 96px;
+  min-height: 60vh;
+}
+
+// O "404" usa o mesmo tratamento do logo hn. (900 itálico) e se dissolve
+// para baixo, como os títulos grandes da Resend
+.nf-code {
+  margin: 0;
+  font-size: clamp(120px, 24vw, 280px);
+  font-weight: 900;
+  font-style: italic;
+  line-height: 0.85;
+  letter-spacing: -0.06em;
+  padding-right: 0.08em; // o itálico corta a última letra sem isso
+  width: fit-content;
+  color: var(--ft-primary);
+  background: linear-gradient(
+    180deg,
+    var(--ft-primary) 35%,
+    color-mix(in srgb, var(--ft-primary) 8%, transparent) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  user-select: none;
+}
+
+.nf-path {
+  font-family: inherit;
+  font-weight: 600;
+  color: var(--ft-primary);
+  overflow-wrap: anywhere;
+}

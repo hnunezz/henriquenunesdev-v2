@@ -169,5 +169,12 @@
     "BM-CLEANING-QUEENS": {
       "DESCRIPTION": "  <b>BM Cleaning Queens</b> website with a strong focus on conversion and user experience. The site showcases residential cleaning services with a modern design, social proof, and quick contact options for quote requests."
     }
+  },
+  "NOT_FOUND": {
+    "TITLE": "Page not found",
+    "DESCRIPTION_PREFIX": "The address",
+    "DESCRIPTION_SUFFIX": "doesn't exist or has moved.",
+    "BACK_HOME": "Back to home",
+    "OR_GO": "Or go to"
   }
 }

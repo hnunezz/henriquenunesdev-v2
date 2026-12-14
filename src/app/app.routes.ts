@@ -4,6 +4,7 @@ import { ArticlesComponent } from './pages/articles/articles.component';
 import { ContactComponent } from './pages/contact/contact.component';
 import { HomeComponent } from './pages/home/home.component';
 import { SetupComponent } from './pages/setup/setup.component';
+import { NotFoundComponent } from './pages/not-found/not-found.component';
 
 export const routes: Routes = [
   {
@@ -30,5 +31,5 @@ export const routes: Routes = [
   { path: "contact", component: ContactComponent },
   { path: "about", component: AboutComponent },
   { path: "setup", component: SetupComponent },
-  { path: '**', redirectTo: '/home' },
+  { path: '**', component: NotFoundComponent },
 ];
