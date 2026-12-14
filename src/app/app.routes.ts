@@ -31,5 +31,5 @@ export const routes: Routes = [
   { path: "contact", component: ContactComponent },
   { path: "about", component: AboutComponent },
   { path: "setup", component: SetupComponent },
-  { path: '**', component: NotFoundComponent },
+  { path: '**', component: NotFoundComponent, data: { hideHeader: true } },
 ];

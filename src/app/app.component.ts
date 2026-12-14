@@ -1,5 +1,5 @@
-import { Component, inject } from '@angular/core';
-import { NavigationEnd, NavigationStart, Router, RouterOutlet } from '@angular/router';
+import { Component, inject, signal } from '@angular/core';
+import { ActivatedRouteSnapshot, NavigationEnd, NavigationStart, Router, RouterOutlet } from '@angular/router';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { FooterComponent } from './components/footer/footer.component';
 import { HeaderComponent } from './components/header/header.component';
@@ -41,7 +41,9 @@ export const PagesAnchor: NavItem[] = [
     <div class="flex justify-center mx-5 h-full max-md:mx-2">
       <main class="app-frame flex flex-col justify-between border-x border-solid min-h-[100vh] w-[75rem] min-w-0">
         <div class="flex flex-col justify-start">
+          @if (!hideHeader()) {
           <app-header [navigation]="pagesAnchor" />
+          }
           <router-outlet />
         </div>
         <app-footer [navigation]="pagesAnchor"/>
@@ -57,6 +59,8 @@ export class AppComponent {
 
   title = 'Henrique Nunes';
   pagesAnchor = PagesAnchor;
+  // Rotas com data.hideHeader (ex.: 404) não exibem o header
+  hideHeader = signal(false);
 
   constructor() {
     this.getTheme();
@@ -79,9 +83,15 @@ export class AppComponent {
       filter(event => event instanceof NavigationEnd)
     ).subscribe((event: NavigationEnd) => {
       const url = event.urlAfterRedirects;
+      this.hideHeader.set(this.deepestRoute(this.router.routerState.snapshot.root).data['hideHeader'] === true);
       this.updateSEOForRoute(url);
       this.checkLangParam(event.url);
     });
+  }
+
+  private deepestRoute(route: ActivatedRouteSnapshot): ActivatedRouteSnapshot {
+    while (route.firstChild) route = route.firstChild;
+    return route;
   }
 
   private checkLangParam(url: string) {
