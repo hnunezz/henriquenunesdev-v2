@@ -49,6 +49,9 @@ body {
   --glass-border: rgba(255, 255, 255, 0.08);
   --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.4);
   --shadow-elevated: 0 8px 32px rgba(0, 0, 0, 0.5);
+  // Equivale visualmente a --gray-secondary sobre --bg-app, mas translúcido
+  // para a luz dos trilhos (ambient-backdrop) aparecer por trás
+  --frame-line: rgba(255, 255, 255, 0.12);
 
   background-color: var(--bg-app);
   color: var(--text-app-primary);
@@ -69,9 +72,14 @@ body {
   --glass-border: rgba(0, 0, 0, 0.08);
   --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.08);
   --shadow-elevated: 0 8px 32px rgba(0, 0, 0, 0.12);
+  --frame-line: rgba(0, 0, 0, 0.13);
 
   background-color: var(--bg-app);
   color: var(--text-app-primary);
+}
+
+main.app-frame {
+  border-color: var(--frame-line);
 }
 
 @keyframes subtle-pulse {

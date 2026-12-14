@@ -4,6 +4,7 @@ import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { FooterComponent } from './components/footer/footer.component';
 import { HeaderComponent } from './components/header/header.component';
 import { MenuComponent } from './components/menu/menu.component';
+import { AmbientBackdropComponent } from './components/ambient-backdrop/ambient-backdrop.component';
 import { ThemeService } from './core/services/theme.service';
 import { SEOService } from './core/services/seo.service';
 import { filter } from 'rxjs/operators';
@@ -31,12 +32,14 @@ export const PagesAnchor: NavItem[] = [
     HeaderComponent,
     FooterComponent,
     MenuComponent,
+    AmbientBackdropComponent,
     TranslateModule
   ],
   template: `
+    <app-ambient-backdrop />
     <app-menu [navigation]="pagesAnchor"/>
     <div class="flex justify-center mx-5 h-full max-md:mx-2">
-      <main class="flex flex-col justify-between border-x border-solid border-gray-secondary min-h-[100vh] w-[75rem] min-w-0">
+      <main class="app-frame flex flex-col justify-between border-x border-solid min-h-[100vh] w-[75rem] min-w-0">
         <div class="flex flex-col justify-start">
           <app-header [navigation]="pagesAnchor" />
           <router-outlet />

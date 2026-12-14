@@ -1,0 +1,198 @@
+// Tudo aqui usa apenas a família do roxo da marca (#7b3af2).
+// Transform/opacity são as únicas propriedades animadas: ficam na GPU.
+:host {
+  // Fundo deve continuar escuro: brilhos bem discretos
+  --glow-b: rgba(91, 33, 182, 0.05);
+  --cursor-glow: rgba(123, 58, 242, 0.1);
+  --rail-head: #d9ccff;
+  --rail-body: #7b3af2;
+  --grain-opacity: 0.05;
+
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  contain: strict;
+}
+
+:host-context(.light) {
+  --glow-b: rgba(167, 139, 250, 0.04);
+  --cursor-glow: rgba(123, 58, 242, 0.07);
+  --rail-head: #7b3af2;
+  --rail-body: #a78bfa;
+  --grain-opacity: 0.05;
+}
+
+// Brilhos roxos à deriva, com leve variação de tom (roxo ↔ índigo)
+.glows {
+  position: absolute;
+  inset: 0;
+  animation: glows-hue 28s ease-in-out infinite alternate;
+}
+
+.glow {
+  position: absolute;
+  width: 60vmax;
+  height: 60vmax;
+  border-radius: 50%;
+  will-change: transform;
+}
+
+.glow-b {
+  bottom: -26vmax;
+  right: -20vmax;
+  background: radial-gradient(closest-side, var(--glow-b), transparent);
+  animation: drift-b 42s ease-in-out infinite alternate;
+}
+
+// Glow que acompanha o cursor (só em ponteiro fino, ativado no TS)
+.cursor-glow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 560px;
+  height: 560px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, var(--cursor-glow), transparent);
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  will-change: transform;
+
+  &.is-active {
+    opacity: 1;
+  }
+}
+
+// Luz correndo pelas bordas verticais da coluna principal.
+// O enquadramento replica o layout do app-root (mx-5 / mx-2 e w-[75rem]).
+.rails {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  padding: 0 20px;
+
+  @media (max-width: 767px) {
+    padding: 0 8px;
+  }
+}
+
+.rails-frame {
+  position: relative;
+  width: 100%;
+  max-width: 75rem;
+  height: 100%;
+}
+
+.rail {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+
+  &::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1px;
+    height: 32vh;
+    background: linear-gradient(
+      to bottom,
+      transparent 0%,
+      var(--rail-body) 70%,
+      var(--rail-head) 100%
+    );
+    box-shadow: 0 0 10px 0.5px rgba(123, 58, 242, 0.45);
+    transform: translateY(-34vh);
+    opacity: 0;
+    will-change: transform, opacity;
+  }
+}
+
+.rail-l {
+  left: 0;
+
+  &::after {
+    animation: rail-run 11s cubic-bezier(0.45, 0, 0.25, 1) infinite;
+    animation-delay: 1.5s;
+  }
+}
+
+.rail-r {
+  right: 0;
+
+  &::after {
+    animation: rail-run 13s cubic-bezier(0.45, 0, 0.25, 1) infinite;
+    animation-delay: 6.5s;
+  }
+}
+
+// Grão sutil, como nas superfícies da Resend; também evita banding nos gradientes
+.grain {
+  position: absolute;
+  inset: 0;
+  opacity: var(--grain-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+:host-context(.light) .grain {
+  filter: invert(1);
+}
+
+@keyframes glows-hue {
+  from {
+    filter: hue-rotate(0deg);
+  }
+  to {
+    filter: hue-rotate(-16deg);
+  }
+}
+
+@keyframes drift-b {
+  from {
+    transform: translate3d(0, 0, 0) scale(1.05);
+  }
+  50% {
+    transform: translate3d(-16vw, -12vh, 0) scale(0.92);
+  }
+  to {
+    transform: translate3d(-6vw, -28vh, 0) scale(1.1);
+  }
+}
+
+// Corre de cima a baixo na primeira metade do ciclo e descansa na outra
+@keyframes rail-run {
+  0% {
+    transform: translateY(-34vh);
+    opacity: 0;
+  }
+  6% {
+    opacity: 1;
+  }
+  45% {
+    opacity: 1;
+  }
+  52% {
+    transform: translateY(104vh);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(104vh);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glows,
+  .glow {
+    animation: none;
+  }
+
+  .cursor-glow,
+  .rail::after {
+    display: none;
+  }
+}
