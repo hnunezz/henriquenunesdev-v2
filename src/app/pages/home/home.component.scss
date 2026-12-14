@@ -166,3 +166,86 @@ main {
   }
 }
 
+
+// Seções finais da home: o divisor vem dentro da seção e a margem negativa
+// encurta o gap de 128px do grid, deixando a passagem entre blocos mais fluida
+.home-flow {
+  margin-top: -56px;
+}
+
+// Artigos: cards no padrão da página /articles
+.home-articles {
+  // Mesmo card da página de artigos; 3 colunas cabem na largura da home
+  .home-articles-grid {
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+
+    @media (max-width: 767px) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  .article-card:focus-visible {
+    outline: 2px solid var(--primary-brand);
+    outline-offset: 2px;
+  }
+
+  .home-btn:hover {
+    box-shadow: 0 0 20px rgba(123, 58, 242, 0.15);
+  }
+}
+
+@keyframes shimmer {
+  from {
+    background-position: -200% 0;
+  }
+  to {
+    background-position: 200% 0;
+  }
+}
+
+.skeleton-line {
+  background: linear-gradient(
+    90deg,
+    var(--gray-secondary) 25%,
+    #3a3a3f 50%,
+    var(--gray-secondary) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.6s ease-in-out infinite;
+  border-radius: 6px;
+}
+
+// Contato: fechamento da home, título à esquerda e ações à direita
+.home-contact {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 48px;
+
+  .page-header span {
+    max-width: 36ch;
+  }
+
+  > .divider {
+    grid-column: 1 / -1;
+  }
+
+  .home-contact-actions {
+    align-items: flex-end;
+  }
+
+  @media (max-width: 767px) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+
+    .home-contact-actions {
+      align-items: flex-start;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton-line {
+    animation: none;
+  }
+}

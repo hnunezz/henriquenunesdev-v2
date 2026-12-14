@@ -16,10 +16,13 @@ import { SEOService } from '../../core/services/seo.service';
 import { SchemaService } from '../../core/services/schema.service';
 import { RevealDirective } from '../../core/directives/reveal.directive';
 import { RouterLink } from '@angular/router';
+import { catchError, map, of } from 'rxjs';
+import { ArticlesService, IArticles } from '../../core/services/articles.service';
+import { ShortDateIntlPipe } from '../../core/pipe/short-date.pipe';
 
 @Component({
   selector: 'app-home',
-  imports: [TimelineComponent, TranslateModule, RevealDirective, RouterLink],
+  imports: [TimelineComponent, TranslateModule, RevealDirective, RouterLink, ShortDateIntlPipe],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss'
 })
@@ -27,7 +30,18 @@ export class HomeComponent implements OnInit {
   private projectsService = inject(ProjectsService);
   private seoService = inject(SEOService);
   private schemaService = inject(SchemaService);
+  private articlesService = inject(ArticlesService);
   projectsSignal = toSignal(this.projectsService.get(), { initialValue: [] });
+
+  // null = carregando; [] = falhou ou vazio (a seção some)
+  latestArticles = toSignal<IArticles[] | null>(
+    this.articlesService.get().pipe(
+      map((res) => res.items.slice(0, 3)),
+      catchError(() => of([]))
+    ),
+    { initialValue: null }
+  );
+  skeletonRows = Array(3).fill(0);
   scrollBadgeOpacity = 1;
   private readonly scrollFadeDistance = 220;
 
