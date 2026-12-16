@@ -8,6 +8,9 @@ import { StudioService, IStudioProject } from '../../core/services/studio.servic
 import { ProjectsService } from '../../core/services/projects.service';
 import { IProject } from '../projects/projects.component';
 
+/** Projetos principais, na ordem em que abrem a página. O primeiro fica no cartão grande. */
+const MAIN_PROJECTS = ['onda', 'plvno', 'bm-cleaning-queens'];
+
 export function mapProjectToStudio(p: IProject): IStudioProject {
   return {
     slug: p.path,
@@ -21,7 +24,6 @@ export function mapProjectToStudio(p: IProject): IStudioProject {
     tags: p.technologies?.map(t => t.name) ?? [],
     client: undefined,
     technologies: p.technologies,
-    featured: false,
   };
 }
 
@@ -58,7 +60,8 @@ export class StudioComponent {
     const base = filter === 'Todos'
       ? this.allProjects()
       : this.allProjects().filter(p => p.category === filter);
-    return [...base].sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
+    const main = MAIN_PROJECTS.flatMap(slug => base.filter(p => p.slug === slug));
+    return [...main, ...base.filter(p => !main.includes(p))];
   });
 
   setFilter(cat: string) {

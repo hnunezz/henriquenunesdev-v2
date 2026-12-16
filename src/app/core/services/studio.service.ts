@@ -13,7 +13,6 @@ export interface IStudioProject {
   tags: string[];
   client?: string;
   technologies?: { icon: string; name: string; color: string }[];
-  featured?: boolean;
 }
 
 @Injectable({
@@ -106,7 +105,6 @@ export class StudioService {
         { icon: 'fa-brands fa-html5', name: 'HTML5', color: '#E34F26' },
         { icon: 'fa-brands fa-css3', name: 'Tailwind CSS', color: '#1572B6' },
       ],
-      featured: true,
     },
     {
       slug: 'pokefrenzy',
@@ -180,7 +178,6 @@ export class StudioService {
         { icon: 'fa-brands fa-html5', name: 'HTML5', color: '#E34F26' },
         { icon: 'fa-brands fa-css3', name: 'Tailwind CSS', color: '#1572B6' },
       ],
-      featured: false,
     },
   ];
 

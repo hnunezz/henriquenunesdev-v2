@@ -52,7 +52,7 @@
   <!-- Cover (vídeo ou primeira imagem) -->
   @if (p.video) {
     <div appReveal [revealDelay]="120" class="detail-cover">
-      <video [src]="p.video" [poster]="p.images[0]?.url ?? ''" [attr.aria-label]="'PROJECTS-VIEW.VIDEO' | translate: { title: p.title }"
+      <video [src]="p.video" [poster]="p.images[0].url" [attr.aria-label]="'PROJECTS-VIEW.VIDEO' | translate: { title: p.title }"
         controls playsinline preload="none"></video>
     </div>
   } @else if (p.images.length > 0) {

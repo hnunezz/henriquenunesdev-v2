@@ -24,7 +24,7 @@
       <a
         [routerLink]="['/studio', project.slug]"
         class="studio-card-wrapper"
-        [class.featured]="project.featured"
+        [class.featured]="$first && $count > 2"
         appReveal
         [revealDelay]="i * 70"
       >
