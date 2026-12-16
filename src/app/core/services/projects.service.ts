@@ -84,6 +84,44 @@ export class ProjectsService {
     // },
     {
       year: '2026',
+      title: 'Onda',
+      descriptionKey: 'PROJECTS-VIEW.ONDA.DESCRIPTION',
+      path: 'onda',
+      link: 'https://ondadj.com',
+      status: 'online',
+      operatingSystem: 'macOS',
+      video: 'assets/img/projects/onda/demo.mp4',
+      technologies: [
+        { icon: 'fa-brands fa-swift', name: 'Swift', color: '#F05138' },
+        { icon: 'fa-brands fa-apple', name: 'AppKit + SwiftUI', color: '#8E8E93' },
+        { icon: 'fa-solid fa-music', name: 'AVFoundation', color: '#FF9500' },
+        { icon: 'fa-brands fa-angular', name: 'Angular', color: '#DD0031' },
+      ],
+      images: [
+        {
+          url: 'assets/img/projects/onda/1.webp',
+          alt: 'Onda no tema Studio Dark',
+        },
+        {
+          url: 'assets/img/projects/onda/2.webp',
+          alt: 'Onda no tema Violeta',
+        },
+        {
+          url: 'assets/img/projects/onda/3.webp',
+          alt: 'Onda no tema Daylight Booth',
+        },
+        {
+          url: 'assets/img/projects/onda/4.webp',
+          alt: 'Onda no tema Club High-Contrast',
+        },
+        {
+          url: 'assets/img/projects/onda/5.webp',
+          alt: 'Onda no tema Analog Warm',
+        },
+      ],
+    },
+    {
+      year: '2026',
       title: 'PLVNO',
       descriptionKey: 'PROJECTS-VIEW.PLVNO.DESCRIPTION',
       path: 'plvno',

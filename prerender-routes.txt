@@ -3,6 +3,7 @@
 /contact
 /setup
 /projects
+/projects/view/onda
 /projects/view/plvno
 /projects/view/conecta-curriculo
 /projects/view/ultimate-champion-creator

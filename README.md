@@ -27,7 +27,7 @@ HenriqueNunesDev V2 is the second version of my personal site. It serves as a li
 | Page         | Highlights                                                                                                              |
 | ------------ | ----------------------------------------------------------------------------------------------------------------------- |
 | **Home**     | Hero section, work history (EDS · Nava · Black101 · Atlas), project timeline, downloadable CV (PT & EN)                 |
-| **Projects** | Personal products — PLVNO, Conecta Currículo, Ultimate Champion Creator — with galleries, tech stacks, and status       |
+| **Projects** | Personal products — Onda, PLVNO, Conecta Currículo, Ultimate Champion Creator — with galleries, tech stacks, and status       |
 | **Studio**   | Freelance client work (BM Cleaning Queens, W.A Fitas, Pokefrenzy, IG Clean) with category filter chips and detail pages |
 | **Articles** | Medium RSS feed parsed at runtime, skeleton loading, article reader with reading-progress bar                           |
 | **About**    | Multi-paragraph bio, interactive tech drag-and-drop canvas, photo carousel                                              |

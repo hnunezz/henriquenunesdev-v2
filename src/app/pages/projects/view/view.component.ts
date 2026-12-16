@@ -51,8 +51,8 @@ export class ViewProjectComponent {
           description: description,
           url: project.link,
           image: project.logo || project.images[0]?.url,
-          applicationCategory: 'WebApplication',
-          operatingSystem: 'Web'
+          applicationCategory: project.operatingSystem ? 'MultimediaApplication' : 'WebApplication',
+          operatingSystem: project.operatingSystem ?? 'Web'
         });
       }
     });

@@ -171,7 +171,8 @@
   margin-bottom: 48px;
   border: 1px solid var(--gray-secondary);
 
-  img {
+  img,
+  video {
     width: 100%;
     height: 100%;
     object-fit: cover;

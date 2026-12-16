@@ -145,6 +145,10 @@
         "TECNOLOGIAS": "Technologies"
       }
     },
+    "VIDEO": "Demo video: {{title}}",
+    "ONDA": {
+      "DESCRIPTION": "Onda is a DJ app for Mac that turns the keyboard into a two-deck controller, with scratching on the trackpad.<br/><br/>The keys control <b>hot cues</b>, <b>loops</b>, the <b>slicer</b>, the <b>sampler</b>, effects and the crossfader. The app works out each track's BPM, syncs the decks and records your set.<br/><br/>The audio engine is custom-built in <b>Swift</b>, and the website is built with <b>Angular</b>. The beta is available for Macs with Apple silicon."
+    },
     "PLVNO": {
       "DESCRIPTION": "Floor plan editor"
     },

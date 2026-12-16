@@ -38,6 +38,10 @@ export interface IProject {
   path: string;
   link: string;
   images: { url: string, alt: string }[];
+  /** Fica no lugar da capa, com a primeira imagem como pôster. */
+  video?: string;
+  /** Para apps que não são web. */
+  operatingSystem?: string;
   logo?: string;
   miniLogo?: string;
   status?: 'online' | 'offline';
