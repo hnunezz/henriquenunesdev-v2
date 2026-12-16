@@ -87,6 +87,8 @@ export class ProjectsService {
       title: 'Onda',
       descriptionKey: 'PROJECTS-VIEW.ONDA.DESCRIPTION',
       path: 'onda',
+      miniLogo: 'assets/img/projects/onda/favicon.svg',
+      logo: 'assets/img/projects/onda/favicon.svg',
       link: 'https://ondadj.com',
       status: 'online',
       operatingSystem: 'macOS',
@@ -101,6 +103,10 @@ export class ProjectsService {
         {
           url: 'assets/img/projects/onda/1.webp',
           alt: 'Onda no tema Studio Dark',
+        },
+        {
+          url: 'assets/img/projects/onda/landing-page.png',
+          alt: 'Landing Page'
         },
         {
           url: 'assets/img/projects/onda/2.webp',
